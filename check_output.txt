@@ -1,0 +1,16 @@
+$ python3 -ISB fourth.py
+active 1 scaled real fourth sum 0 Re complex fourth sum 4096 rank-three contribution 1344
+active 2 scaled real fourth sum 32768 Re complex fourth sum 57344 rank-three contribution 32256
+active 3 scaled real fourth sum 3342336 Re complex fourth sum 2523136 rank-three contribution 602112
+conditional high-rank cancellations: PASS
+
+$ python3 -ISB walsh.py
+base () full rank 2520 changed 2303 mean max error^4 95935/1048576 uniform at K=2: ties 168 failures 3928
+base (1, 2, 3, 4, 4, 7) full rank 2520 changed 4095 mean max error^4 7768081/67108864 uniform at K=2: ties 2684 failures 1164
+direct Walsh and rare-event counts: PASS
+
+$ OPENBLAS_NUM_THREADS=1 python3 -B graphs.py
+girth (100=none), graphs, peak squared numerator / 16777216 [(4, 24784, 3211264), (6, 420, 262144), (100, 7564, 0)]
+girth (100=none), graphs, peak squared numerator / 68719476736 [(4, 1, 16912482304)]
+replacing shortest cycle by a chorded 8-cycle fails: PASS
+graph bound: PASS
